@@ -2,7 +2,7 @@
 // Created by yurik2004rus on 17.07.2026.
 //
 
-#include "../MsgLogger/LogService.h"
+#include "LogService.h"
 
 #include <algorithm>
 #include <sstream>

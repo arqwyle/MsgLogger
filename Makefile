@@ -32,6 +32,6 @@ $(TARGET_APP): $(APP_OBJ) $(TARGET_LIB)
 	$(CXX) $(CXXFLAGS_LIB) -c $< -o $@
 
 clean:
-	rm -f *.o $(TARGET_LIB) $(TARGET_APP)
+	rm -f *.o
 
 .PHONY: all clean

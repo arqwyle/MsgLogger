@@ -9,7 +9,7 @@
 #include <queue>
 #include <thread>
 
-#include "../MsgLogger/MsgLogger.h"
+#include "MsgLogger.h"
 
 struct LogTask {
     ImportanceLevel level;
@@ -27,10 +27,25 @@ class LogService {
     void processQueue();
 
 public:
+    /**
+     * @brief Запускает фоновый поток для обработки очереди логов.
+     */
     explicit LogService(MsgLogger& log);
+
+    /**
+     * @brief Останавливает поток и дожидается завершения всех задач.
+     */
     ~LogService();
 
+    /**
+     * @brief Добавляет сообщение в очередь.
+     * @param input Строка ввода пользователя (уровень важности не обязателен).
+     */
     void submit(const std::string& input);
+
+    /**
+     * @brief Завершает работу потока.
+     */
     void stop();
 
     LogService(const LogService&) = delete;
